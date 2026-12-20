@@ -868,16 +868,16 @@ const hoop={id:'halka',hint:'Dokun, top zıplasın. Halkanın içinden geçir.',
 
 /* ============ CANLILAR: ElevenLabs ile çizilmiş balık, nilüfer, saz, martı, kelebek (süs, Math.random) */
 const R01=Math.random,rb=(a,b)=>a+R01()*(b-a);
-const SPR={},SPZ={'koi-yan':[355,512],'koi-ust':[512,284],'marti-1':[512,496],'marti-2':[512,354],'kelebek-1':[256,203],'kelebek-2':[256,178],'kelebek-3':[256,186],'kelebek-4':[256,184],'nilufer-1':[256,232],'nilufer-2':[256,237],'nilufer-3':[256,243],'saz-1':[356,384],'saz-2':[384,384]};
+const SPR={},SPZ={'koi-yan':[355,512],'koi-ust':[512,284],'marti-1':[512,496],'marti-2':[512,354],'kelebek-1':[256,203],'kelebek-2':[256,178],'kelebek-3':[256,186],'kelebek-4':[256,184],'nilufer-1':[256,232],'nilufer-2':[256,237],'nilufer-3':[256,243]};
 for(const k in SPZ){ART.n++;const t=TXL.load('gorsel/'+k+'.webp',artDone,undefined,artDone);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;SPR[k]=t}
 function spr(k,w,h,o={}){const m=new THREE.MeshBasicMaterial({map:SPR[k],transparent:true,alphaTest:.06,side:THREE.DoubleSide,depthWrite:false});Object.assign(m,o);
  const s=SPZ[k];if(h==null)h=w*s[1]/s[0];return new THREE.Mesh(new THREE.PlaneGeometry(w,h),m)}
 function flat(m){m.rotation.x=-Math.PI/2;const g=new THREE.Group();g.add(m);return g}
-function lakeLife(){const yaw=Math.atan2(lake.off.x,lake.off.z),L={pads:[],reeds:[],koi:[],jt:rb(1,2.2),jump:null},band=()=>R01()<.55?rb(-6.5,-2.4):rb(2.4,5.2),rband=()=>R01()<.6?rb(-7.5,-4.6):rb(4.4,6);
- for(let i=0;i<11;i++){const k='nilufer-'+(R01()<.22?2:R01()<.3?3:1),g=flat(spr(k,rb(.7,1.1)));g.rotation.y=R01()*6.28;g.position.set(rb(-8,16),.035,band());g.userData.ph=R01()*6;scene.add(g);L.pads.push(g)}
- for(let i=0;i<6;i++){const h=rb(1.3,1.9),m=spr('saz-'+(1+(i&1)),h*.95,h);m.geometry.translate(0,h/2-.08,0);if(R01()<.5)m.scale.x=-1;
+function lakeLife(){const yaw=Math.atan2(lake.off.x,lake.off.z),L={pads:[],reeds:[],koi:[],jt:rb(3,5),jump:null},band=()=>R01()<.55?rb(-6.5,-2.4):rb(2.4,5.2),rband=()=>R01()<.6?rb(-7.5,-4.6):rb(4.4,6);
+ for(let i=0;i<5;i++){const k='nilufer-'+(R01()<.22?2:R01()<.3?3:1),g=flat(spr(k,rb(.7,1.1)));g.rotation.y=R01()*6.28;g.position.set(rb(-8,16),.035,band());g.userData.ph=R01()*6;scene.add(g);L.pads.push(g)}
+ for(let i=0;i<0;i++){const h=rb(1.3,1.9),m=spr('saz-'+(1+(i&1)),h*.95,h);m.geometry.translate(0,h/2-.08,0);if(R01()<.5)m.scale.x=-1;
   const g=new THREE.Group();g.add(m);g.rotation.y=yaw;g.position.set(rb(-8,16),0,rband());g.userData={ph:R01()*6,m};scene.add(g);L.reeds.push(g)}
- for(let i=0;i<4;i++){const m=spr('koi-ust',rb(1.3,1.7),null,{opacity:.72});m.material.color.setRGB(.82,.95,1);m.rotation.x=-Math.PI/2;const g=new THREE.Group();g.add(m);
+ for(let i=0;i<2;i++){const m=spr('koi-ust',rb(1.3,1.7),null,{opacity:.72});m.material.color.setRGB(.82,.95,1);m.rotation.x=-Math.PI/2;const g=new THREE.Group();g.add(m);
   g.position.set(rb(-5,14),.03,band());g.userData={a:R01()*6.28,v:rb(.45,.9),t:rb(1,3),ph:R01()*6};scene.add(g);L.koi.push(g)}
  L.step=function(dt,tm,lx){const far=()=>lx+rb(13,20);
   for(const g of this.pads){g.position.y=.035+Math.sin(tm*1.4+g.userData.ph)*.012;g.rotation.y+=dt*.03;if(g.position.x<lx-11){g.position.x=far();g.position.z=band()}}
@@ -891,14 +891,14 @@ function lakeLife(){const yaw=Math.atan2(lake.off.x,lake.off.z),L={pads:[],reeds
    j.g.position.set(x,y,j.z);j.g.rotation.z=j.dir>0?va-1.17:1.17-va;
    if(!j.out&&y>-.15){j.out=1;splash(x,.05,j.z,8,0xffffff,1.3);ripple(x,.05,j.z,.35)}
    if(k>.55&&!j.inn&&y<.15){j.inn=1;splash(x,.05,j.z,11,0xffffff,1.5);ripple(x,.05,j.z,.45);ripple(x,.05,j.z,.8,.15);SFX.noise(.25,.05,2200,400)}
-   if(k>=1){scene.remove(j.g);j.g.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});this.jump=null;this.jt=rb(2.2,4.5)}}};
+   if(k>=1){scene.remove(j.g);j.g.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});this.jump=null;this.jt=rb(6,10)}}};
  L.jumpGo=function(lx){const dir=R01()<.5?1:-1,s=rb(.85,1.15),m=spr('koi-yan',1.15*s);m.scale.x=dir;const g=new THREE.Group();g.add(m);g.rotation.order='YZX';g.rotation.y=yaw;
   const z=R01()<.55?rb(-5,-2.4):rb(2.4,4.2);scene.add(g);this.jump={g,dir,x0:lx+rb(-2,7),z,len:rb(1.6,2.4),h:rb(1,1.5),d:rb(.9,1.15),t:0}};
  return L}
 function gulls(){const A=[],yaw=Math.atan2(hoop.off.x,hoop.off.z),u=1.6/620;
- for(let i=0;i<4;i++){const g=new THREE.Group(),a=spr('marti-1',620*u,600*u,{fog:true}),b=spr('marti-2',608*u,416*u);
+ for(let i=0;i<2;i++){const g=new THREE.Group(),a=spr('marti-1',620*u,600*u,{fog:true}),b=spr('marti-2',608*u,416*u);
   a.position.set((310-358)*u,(516-300)*u,0);b.position.set((304-292)*u,(91-208)*u,0);b.visible=false;g.add(a,b);g.rotation.y=yaw;
-  const sc=rb(.75,1.05);g.scale.setScalar(sc);g.userData={a,b,ph:R01()*6,v:rb(1.6,2.6),y:rb(4.3,6.3),ft:rb(1,3),fl:R01()<.6,fk:0};g.position.set(-6+i*4.5+rb(0,2),g.userData.y,rb(-9,-4));scene.add(g);A.push(g)}
+  const sc=rb(.75,1.05);g.scale.setScalar(sc);g.userData={a,b,ph:R01()*6,v:rb(1.6,2.6),y:rb(4.3,6.3),ft:rb(1,3),fl:R01()<.6,fk:0};g.position.set(-4+i*9+rb(0,3),g.userData.y,rb(-9,-4));scene.add(g);A.push(g)}
  return{A,step(dt,tm,lx,vis){for(const g of this.A){g.visible=vis;const u=g.userData;g.position.x+=u.v*dt;
   u.ft-=dt;if(u.ft<0){u.fl=!u.fl;u.ft=u.fl?rb(1.2,2.6):rb(1,2.4)}
   let up=true;if(u.fl){u.fk+=dt;up=Math.floor(u.fk/.17)%2===0}
@@ -909,7 +909,7 @@ function bfly(k,w){const s=SPZ[k],h=w*s[1]/s[0],g=new THREE.Group(),f=new THREE.
   const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:SPR[k],transparent:true,alphaTest:.06,side:THREE.DoubleSide,depthWrite:false})),p=new THREE.Group();p.add(m);p.userData.sd=sd;f.add(p);P.push(p)}
  g.userData.P=P;return g}
 function flies(){const A=[];
- for(let i=0;i<5;i++){const g=bfly('kelebek-'+(1+i%4),i%4===0?.95:.8);g.userData.u={ph:R01()*6,ax:0,ay:0,az:0,ok:false};g.visible=false;scene.add(g);A.push(g)}
+ for(let i=0;i<2;i++){const g=bfly('kelebek-'+(1+(R01()*4|0)),.85);g.userData.u={ph:R01()*6,ax:0,ay:0,az:0,ok:false};g.visible=false;scene.add(g);A.push(g)}
  return{A,step(dt,tm,R,vis){for(const g of this.A){const u=g.userData.u;
   if(!u.ok||!R.tl.some(t=>t.i>=R.idx-3&&Math.abs(t.x-u.ax)+Math.abs(t.z-u.az)<4)){const c=R.tl.filter(t=>t.i>R.idx+2&&t.i<R.idx+13);
    if(!c.length){g.visible=false;continue}const t=c[R01()*c.length|0];let ok=0;
