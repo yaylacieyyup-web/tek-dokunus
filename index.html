@@ -885,16 +885,16 @@ function spr(k,w,h,o={}){const m=new THREE.MeshBasicMaterial({map:SPR[k],transpa
  const s=SPZ[k];if(h==null)h=w*s[1]/s[0];return new THREE.Mesh(new THREE.PlaneGeometry(w,h),m)}
 function lakeLife(){const yaw=Math.atan2(lake.off.x,lake.off.z),L={koi:[],jt:rb(3,5),jump:null},band=()=>R01()<.55?rb(-6.5,-2.4):rb(2.4,5.2);
  for(let i=0;i<2;i++){const m=spr('koi-ust',rb(1.3,1.6),null,{opacity:0});m.material.color.setRGB(.82,.95,1);m.rotation.x=-Math.PI/2;const g=new THREE.Group();g.add(m);
-  const zc=i===0?rb(-5.4,-3.6):rb(3,4.4),base=R01()<.75?0:Math.PI;g.position.set(rb(-4,12),.03,zc+rb(-.6,.6));
-  g.userData={m,a:base,base,w:rb(-.3,.3),t:rb(1,3),v:rb(.4,.65),zc,op:0,ph:R01()*6};g.rotation.y=-base;scene.add(g);L.koi.push(g)}
+  const zc=i===0?rb(-5.4,-3.6):rb(3,4.4),base=R01()<.75?0:Math.PI;g.position.set(rb(-4,12),.075,zc+rb(-.6,.6));
+  g.userData={m,a:base,base,w:rb(-.3,.3),t:rb(1,3),v:rb(.4,.65),zc,op:0,ph:R01()*6,sw:R01()*6};g.rotation.y=-base;scene.add(g);L.koi.push(g)}
  L.step=function(dt,tm,lx){
   for(const g of this.koi){const u=g.userData,P=g.position;u.t-=dt;
    if(u.t<0){u.t=rb(2,4.5);u.w=rb(-.45,.45);if(R01()<(u.base?.45:.08))u.base=u.base?0:Math.PI}
    const ta=Math.atan2(Math.sin(u.base+u.w)+Math.max(-.8,Math.min(.8,(u.zc-P.z)*.6)),Math.cos(u.base+u.w));
    let d=ta-u.a;d=Math.atan2(Math.sin(d),Math.cos(d));u.a+=Math.max(-.9*dt,Math.min(.9*dt,d));
    const v=u.v*(1+.35*Math.sin(tm*2.2+u.ph));P.x+=Math.cos(u.a)*v*dt;P.z+=Math.sin(u.a)*v*dt;
-   g.rotation.y=-u.a+Math.sin(tm*(4+v*4)+u.ph)*.07;
-   if(P.x<lx-7||P.x>lx+16){if(u.op>0.02)u.op=Math.max(0,u.op-dt*.9);else{P.set(lx+rb(2,8),.03,u.zc+rb(-.5,.5));u.base=0;u.a=rb(-.3,.3);g.rotation.y=-u.a}}
+   u.sw+=dt*(2.6+v*2.5);g.rotation.y=-u.a+Math.sin(u.sw)*.06;
+   if(P.x<lx-7||P.x>lx+16){if(u.op>0.02)u.op=Math.max(0,u.op-dt*.9);else{P.set(lx+rb(2,8),.075,u.zc+rb(-.5,.5));u.base=0;u.a=rb(-.3,.3);g.rotation.y=-u.a}}
    else u.op=Math.min(1,u.op+dt*.5);
    u.m.material.opacity=.72*u.op;g.visible=u.op>.01}
   this.jt-=dt;if(!this.jump&&this.jt<0)this.jumpGo(lx);
