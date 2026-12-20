@@ -874,13 +874,13 @@ const hoop={id:'halka',hint:'Dokun, top zıplasın. Halkanın içinden geçir.',
 
 /* ============ CANLILAR: ElevenLabs ile çizilmiş balık, nilüfer, saz, martı, kelebek (süs, Math.random) */
 const R01=Math.random,rb=(a,b)=>a+R01()*(b-a);
-const SPR={},SPZ={'koi-yan':[355,512],'koi-ust':[512,284],'marti-1':[512,496],'marti-2':[512,354],'kelebek-1':[256,203],'kelebek-2':[256,178],'kelebek-3':[256,186],'kelebek-4':[256,184],'nilufer-1':[256,232],'nilufer-2':[256,237],'nilufer-3':[256,243]};
+const SPR={},SPZ={'koi-yan':[355,512],'koi-ust':[512,284],'marti-1':[512,496],'marti-2':[512,354],'kelebek-1':[256,203],'kelebek-2':[256,178],'kelebek-3':[256,186],'kelebek-4':[256,184]};
 for(const k in SPZ){ART.n++;const t=TXL.load('gorsel/'+k+'.webp',artDone,undefined,artDone);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;SPR[k]=t}
 function spr(k,w,h,o={}){const m=new THREE.MeshBasicMaterial({map:SPR[k],transparent:true,alphaTest:.06,side:THREE.DoubleSide,depthWrite:false});Object.assign(m,o);
  const s=SPZ[k];if(h==null)h=w*s[1]/s[0];return new THREE.Mesh(new THREE.PlaneGeometry(w,h),m)}
 function flat(m){m.rotation.x=-Math.PI/2;const g=new THREE.Group();g.add(m);return g}
 function lakeLife(){const yaw=Math.atan2(lake.off.x,lake.off.z),L={pads:[],reeds:[],koi:[],jt:rb(3,5),jump:null},band=()=>R01()<.55?rb(-6.5,-2.4):rb(2.4,5.2),rband=()=>R01()<.6?rb(-7.5,-4.6):rb(4.4,6);
- for(let i=0;i<5;i++){const k='nilufer-'+(R01()<.22?2:R01()<.3?3:1),g=flat(spr(k,rb(.7,1.1)));g.rotation.y=R01()*6.28;g.position.set(rb(-8,16),.035,band());g.userData.ph=R01()*6;scene.add(g);L.pads.push(g)}
+ for(let i=0;i<0;i++){const k='nilufer-'+(R01()<.22?2:R01()<.3?3:1),g=flat(spr(k,rb(.7,1.1)));g.rotation.y=R01()*6.28;g.position.set(rb(-8,16),.035,band());g.userData.ph=R01()*6;scene.add(g);L.pads.push(g)}
  for(let i=0;i<0;i++){const h=rb(1.3,1.9),m=spr('saz-'+(1+(i&1)),h*.95,h);m.geometry.translate(0,h/2-.08,0);if(R01()<.5)m.scale.x=-1;
   const g=new THREE.Group();g.add(m);g.rotation.y=yaw;g.position.set(rb(-8,16),0,rband());g.userData={ph:R01()*6,m};scene.add(g);L.reeds.push(g)}
  for(let i=0;i<2;i++){const m=spr('koi-ust',rb(1.3,1.7),null,{opacity:.72});m.material.color.setRGB(.82,.95,1);m.rotation.x=-Math.PI/2;const g=new THREE.Group();g.add(m);
@@ -1146,7 +1146,7 @@ let tapBlock=0,tapUp=false;const blockTap=(ms=550)=>{tapBlock=Math.max(tapBlock,
 addEventListener('pointerup',()=>{if(tapUp){tapUp=false;tapBlock=Math.max(tapBlock,performance.now()+350)}},true);
 for(const ev of['click','pointerup'])addEventListener(ev,e=>{if(performance.now()<tapBlock&&e.target.closest&&e.target.closest('button,a,.card,[id^="c-"]')){e.stopPropagation();e.preventDefault()}},true);
 function brand(next){const e=$('brand'),t0=performance.now();let heard=false,done=false;MUS.hold=true;LOGO.pre();e.hidden=false;
-  const end=()=>{if(done)return;done=true;blockTap();clearTimeout(tm);e.classList.add('out');setTimeout(()=>e.hidden=true,520);next()};
+  const end=()=>{if(done)return;done=true;clearTimeout(tm);e.classList.add('out');setTimeout(()=>e.hidden=true,520);next()};
   const tm=setTimeout(end,2900);
   e.addEventListener('pointerdown',()=>{blockTap();const el=(performance.now()-t0)/1000;
     if(!heard&&el<1.8){heard=true;SFX.init();LOGO.play(Math.max(0,el-.15));e.querySelector('.snd').style.visibility='hidden';return}
