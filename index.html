@@ -1158,7 +1158,10 @@ function noLife(fn){const n=lives(),full=n>=LMAX;
   const b=sheet(n?'Canların':'Canın bitti','<div class="chb">'+hearts(n)+'<p>'+(full?'Canların dolu, iyi oyunlar!':'Yeni can <b id="lvT">'+mmss(PRO.lt+LREG-Date.now())+'</b> sonra dolar.')+'</p>'+(full?'':'<button class="shbtn" id="adLife">▶ Reklam izle, 1 can kazan</button>')+'<p class="lvn">Her oyun 1 can harcar. Canlar 20 dakikada bir dolar, en fazla '+LMAX+'.</p></div>');
   const a=$('adLife');if(a)a.addEventListener('click',()=>{a.disabled=true;AD.show('can').then(ok=>{if(!ok){a.disabled=false;return}addLife();toast('+1 can ♥',1400);shut();if(fn)fn()})})}
 /* reklam: şimdilik test ekranı; reklam hesabı bağlanınca burası gerçek ödüllü reklamı çağıracak */
-const AD={busy:false,show(kind){if(this.busy)return Promise.resolve(false);this.busy=true;return new Promise(res=>{const e=$('adv'),c=e.querySelector('b');e.hidden=false;MUS.duck(.12);let n=3;c.textContent=n;
+const AD={busy:false,show(kind){if(this.busy)return Promise.resolve(false);this.busy=true;
+  if(window.NativeAd){const c=SFX.ctx;MUS.duck(0);if(c&&c.state==='running')c.suspend().catch(()=>{});
+    return Promise.resolve().then(()=>NativeAd.show(kind)).catch(()=>false).then(ok=>{this.busy=false;if(c&&c.state==='suspended')c.resume().catch(()=>{});MUS.duck(S.over?.35:1);return !!ok})}
+  return new Promise(res=>{const e=$('adv'),c=e.querySelector('b');e.hidden=false;MUS.duck(.12);let n=3;c.textContent=n;
   const iv=setInterval(()=>{n--;c.textContent=n;if(n<=0){clearInterval(iv);e.hidden=true;MUS.duck(S.over?.35:1);this.busy=false;res(true)}},1000)})}};
 /* devam canı: düşünce bir kez, reklamla kaldığın yerden */
 let revT=null;
