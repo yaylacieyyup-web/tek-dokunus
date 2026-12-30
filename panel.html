@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>44 Panosu</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+.viz-root{color-scheme:light;--surface-0:#f4f1f9;--surface-1:#ffffff;--text-primary:#1f1b2e;--text-secondary:#6c6580;--grid:#ece8f3;
+ --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--accent:#2b2840}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Rubik,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+main{max-width:860px;margin:0 auto;padding:18px 14px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+h1{margin:0;font-size:26px;letter-spacing:-.5px}
+h1 b{color:#e0465a}
+.upd{color:var(--text-secondary);font-size:13px;flex-basis:100%}
+.seg{margin-left:auto;display:flex;background:#e6e0f0;border-radius:12px;padding:3px}
+.seg button{border:0;background:none;font:600 14px inherit;font-family:inherit;padding:7px 14px;border-radius:9px;color:var(--text-secondary);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface-1);color:var(--text-primary);box-shadow:0 1px 2px rgba(40,30,70,.12)}
+h2{font-size:17px;margin:26px 2px 10px}
+h2 small{font-weight:400;color:var(--text-secondary);font-size:13px;margin-left:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--surface-1);border-radius:16px;padding:14px 14px 12px}
+.tile span{display:block;font-size:13px;color:var(--text-secondary)}
+.tile b{display:block;font-size:28px;letter-spacing:-.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+.tile i{font-style:normal;font-size:12.5px;color:var(--text-secondary)}
+.card{background:var(--surface-1);border-radius:16px;padding:14px;position:relative}
+.card+.card{margin-top:10px}
+.ct{font-size:14px;font-weight:600;margin:0 0 8px}
+.ct small{font-weight:400;color:var(--text-secondary)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:11px;fill:var(--text-secondary);font-family:inherit}
+.hb{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.hb .tr{height:14px;background:var(--grid);border-radius:4px;overflow:hidden}
+.hb .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
+.hb b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.hb em{font-style:normal;font-size:12px;color:var(--text-secondary);font-weight:400}
+.note{background:#fff6e0;color:#5a3a00;border-radius:14px;padding:12px 14px;font-size:14px}
+.tip{position:absolute;pointer-events:none;background:var(--accent);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .1s}
+.tip.on{opacity:1}
+details{margin-top:24px;background:var(--surface-1);border-radius:16px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600}
+.err{color:#c23b4a;font-size:13px;margin-top:8px}
+.list{display:flex;flex-wrap:wrap;gap:6px}.list span{background:var(--surface-0);border-radius:10px;padding:5px 9px;font-size:13px}
+.foot{color:var(--text-secondary);font-size:12.5px;margin-top:22px;line-height:1.5}
+</style>
+</head>
+<body class="viz-root">
+<main>
+<header>
+ <h1>44 <b>♥</b> Panosu</h1>
+ <div class="seg" id="rng"><button data-n="7" aria-pressed="true">7 gün</button><button data-n="30" aria-pressed="false">30 gün</button></div>
+ <div class="upd" id="upd">Yükleniyor…</div>
+</header>
+
+<h2>Oyun içi <small>oyunun kendi sayaçları · anlık</small></h2>
+<div class="tiles" id="tG"></div>
+<div class="card" style="margin-top:10px"><p class="ct">Günlük oynanan oyun</p><div id="cGames"></div></div>
+<div class="card"><p class="ct">Günlük açan oyuncu <small>· oyunu o gün en az bir kez açan cihaz</small></p><div id="cAct"></div></div>
+<div class="card"><p class="ct">Hangi oyun daha çok oynanıyor <small id="rLbl"></small></p><div id="cMode"></div></div>
+<div class="card"><p class="ct">Yeni oyuncular nereye kadar gidiyor <small>· seçili günlerde ilk kez açanlar</small></p><div id="cFun"></div></div>
+
+<h2>App Store <small>Apple raporları · 1-2 gün gecikmeli</small></h2>
+<div id="asNote"></div>
+<div class="tiles" id="tA"></div>
+<div class="card" style="margin-top:10px"><p class="ct">Günlük ilk indirme</p><div id="cDl"></div></div>
+<div class="card"><p class="ct">İndirmeler nereden geliyor <small id="kLbl">· tüm zamanlar</small></p><div id="cSrc"></div></div>
+<div class="card"><p class="ct">Ülkeler <small>· ilk indirme, tüm zamanlar</small></p><div class="list" id="cTer"></div></div>
+
+<details><summary>Tablo görünümü</summary><div id="tbl"></div></details>
+<p class="foot">Oyun içi sayılar kimlik içermez; her cihaz günde yalnızca sayı gönderir. Sayılar yeni sürümü (1.4) kullananlarla web sitesinde oynayanlardan gelir.<br>Reklam geliri için AdMob, satışlar için App Store Connect › Satış ve Eğilimler.</p>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const FBK='AIzaSyAgTBejtLpjO80UCtuUvpU1LvuKdVIT5cw',FBP='copstik-5972e';
+const PANEL='https://raw.githubusercontent.com/yaylacieyyup-web/44-ios/panel-veri/panel.json';
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n||0).toLocaleString('tr');
+const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+const lbl=s=>{const m=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];return +s.slice(6)+' '+m[+s.slice(4,6)-1]};
+const days=n=>{const a=[];const t=new Date();for(let i=n-1;i>=0;i--){const d=new Date(t);d.setDate(t.getDate()-i);a.push(ymd(d))}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function agg(board,aggs,gt){const q={from:[{collectionId:'s'}]};if(gt!=null)q.where={fieldFilter:{field:{fieldPath:'s'},op:'GREATER_THAN',value:{integerValue:String(gt)}}};
+ const r=await fetch('https://firestore.googleapis.com/v1/projects/'+FBP+'/databases/(default)/documents/tdlb/'+board+':runAggregationQuery?key='+FBK,{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({structuredAggregationQuery:{structuredQuery:q,aggregations:aggs}})});
+ if(!r.ok)throw Error(r.status);const f=(await r.json())[0]?.result?.aggregateFields||{};const o={};for(const k in f)o[k]=+(f[k].integerValue??f[k].doubleValue??0);return o}
+const C={alias:'n',count:{}},SUM={alias:'t',sum:{field:{fieldPath:'s'}}};
+async function pool(jobs,k){const out=new Array(jobs.length);let i=0;await Promise.all(Array.from({length:k},async()=>{while(i<jobs.length){const j=i++;try{out[j]=await jobs[j]()}catch(e){out[j]=null}}}));return out}
+
+const cache={};
+async function dayStats(d){if(cache[d])return cache[d];const G=['tas','yol','halka'];
+ const r=await pool([()=>agg('st_'+d+'_ac',[C]),()=>agg('st_'+d,[C,SUM]),...G.map(g=>()=>agg('st_'+d+'_'+g,[SUM])),()=>agg('st_'+d+'_ad',[SUM]),
+  ()=>agg('st_c_'+d,[C]),()=>agg('st_c_'+d,[C],2),()=>agg('st_c_'+d,[C],12),()=>agg('st_c_'+d,[C],29)],10);
+ const o={ac:r[0]?.n||0,pl:r[1]?.n||0,g:r[1]?.t||0,tas:r[2]?.t||0,yol:r[3]?.t||0,halka:r[4]?.t||0,ad:r[5]?.t||0,yeni:r[6]?.n||0,f3:r[7]?.n||0,f13:r[8]?.n||0,f30:r[9]?.n||0,bad:r.some(x=>x===null)};
+ if(d!==ymd(new Date()))cache[d]=o;return o}
+
+/* --- grafik: tek seri çubuk, 4px yuvarlak uç, 2px aralık, dokununca değer --- */
+const tip=$('tip');
+function bars(el,ds,vals,color,unit){const W=Math.max(280,el.clientWidth||600),H=160,pl=34,pb=22,pt=8,n=ds.length,mx=Math.max(4,...vals);
+ const nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(mx)));for(const m of[1,2,4,5,10])if(m*p>=mx)return m*p;return mx})();
+ const bw=(W-pl)/n,g=Math.max(2,bw*.25);let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(el.previousElementSibling.textContent)+'">';
+ for(let i=0;i<=2;i++){const v=nice*i/2,y=pt+(H-pt-pb)*(1-i/2);s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="var(--grid)" stroke-width="1"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(v)+'</text>'}
+ const step=Math.ceil(n/Math.max(3,Math.floor((W-pl)/52)));
+ ds.forEach((d,i)=>{const v=vals[i]||0,h=(H-pt-pb)*v/nice,x=pl+i*bw+g/2,w=bw-g,y=H-pb-h;
+  if(h>0){const r=Math.min(4,w/2,h);s+='<path d="M'+x+','+(H-pb)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+w-r)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+'V'+(H-pb)+'Z" fill="'+color+'"/>'}
+  s+='<rect class="hit" x="'+(pl+i*bw)+'" y="0" width="'+bw+'" height="'+H+'" fill="transparent" data-t="'+lbl(d)+': '+fmt(v)+' '+unit+'"/>';
+  if((n-1-i)%step===0)s+='<text x="'+(x+w/2)+'" y="'+(H-6)+'" text-anchor="middle">'+lbl(d)+'</text>'});
+ el.innerHTML=s+'</svg>';
+ el.querySelectorAll('.hit').forEach(h=>{const show=e=>{const b=h.getBoundingClientRect();tip.textContent=h.dataset.t;tip.style.left=(b.left+b.width/2+scrollX)+'px';tip.style.top=(el.getBoundingClientRect().top+scrollY+8)+'px';tip.classList.add('on')};
+  h.addEventListener('pointerenter',show);h.addEventListener('pointerdown',show);h.addEventListener('pointerleave',()=>tip.classList.remove('on'))})}
+function hbars(el,rows,tot){const mx=Math.max(1,...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>'<div class="hb"><span>'+esc(r[0])+'</span><div class="tr"><i style="width:'+(r[1]/mx*100)+'%;background:'+r[2]+'"></i></div><b>'+fmt(r[1])+(tot?' <em>%'+Math.round(r[1]/Math.max(1,tot)*100)+'</em>':'')+'</b></div>').join('')}
+const tile=(t,v,sub)=>'<div class="tile"><span>'+t+'</span><b>'+v+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div>';
+const sum=(a,k)=>a.reduce((x,o)=>x+(o[k]||0),0);
+
+let N=7,run=0;
+async function load(){const my=++run,ds=days(N);$('upd').textContent='Yükleniyor…';
+ const st=await pool(ds.map(d=>()=>dayStats(d)),4);if(my!==run)return;
+ const T=st[st.length-1]||{},Y=st[st.length-2]||{};
+ $('tG').innerHTML=tile('Bugün oynanan oyun',fmt(T.g),'dün '+fmt(Y.g))+tile('Bugün açan oyuncu',fmt(T.ac),'dün '+fmt(Y.ac))+tile('Bugün yeni oyuncu',fmt(T.yeni),'dün '+fmt(Y.yeni))+tile('İzlenen reklam',fmt(sum(st,'ad')),N+' günde');
+ bars($('cGames'),ds,st.map(o=>o.g),'var(--series-1)','oyun');
+ bars($('cAct'),ds,st.map(o=>o.ac),'var(--series-1)','oyuncu');
+ const tg=sum(st,'g');$('rLbl').textContent='· son '+N+' gün, '+fmt(tg)+' oyun';
+ hbars($('cMode'),[['Taş',sum(st,'tas'),'var(--series-1)'],['Yol',sum(st,'yol'),'var(--series-2)'],['Halka',sum(st,'halka'),'var(--series-3)']],tg);
+ const y=sum(st,'yeni');hbars($('cFun'),[['Yeni gelen',y,'var(--series-1)'],['3+ oyun',sum(st,'f3'),'var(--series-1)'],['13+ oyun',sum(st,'f13'),'var(--series-1)'],['30+ oyun',sum(st,'f30'),'var(--series-1)']],y);
+ window.__st=[ds,st];table();
+ $('upd').textContent='Oyun içi: şimdi · App Store: '+(AS?.guncel||'—')+(st.some(o=>o.bad)?' · bazı sayılar alınamadı':'')}
+
+let AS=null;
+async function loadAS(){try{const r=await fetch(PANEL+'?t='+Date.now(),{cache:'no-store'});if(r.ok)AS=await r.json()}catch(e){}drawAS()}
+function drawAS(){const ds=days(N),g=AS?.gun||{};
+ $('asNote').innerHTML=!AS?'<div class="note">App Store verisi henüz yok. İlk günlük çalışmadan sonra burada görünecek.</div>':AS.durum?'<div class="note">'+esc(AS.durum)+'</div>':'';
+ const v=k=>ds.map(d=>(g[d]||{})[k]||0),dl=v('ilk'),pv=v('sayfa');const a=dl.reduce((x,y)=>x+y,0),p=pv.reduce((x,y)=>x+y,0);
+ $('tA').innerHTML=tile('İlk indirme',fmt(a),'son '+N+' gün')+tile('Yeniden indirme',fmt(v('yeniden').reduce((x,y)=>x+y,0)),'son '+N+' gün')+tile('Sayfa görüntülenme',fmt(p),'son '+N+' gün')+tile('Dönüşüm',p?'%'+Math.round(a/p*100):'—','sayfaya bakıp indiren');
+ bars($('cDl'),ds,dl,'var(--series-1)','indirme');
+ const TR={'App Store search':'App Store araması','App Store browse':'App Store gezinme','Web referrer':'Web bağlantısı','App referrer':'Başka uygulama','Unavailable':'Bilinmiyor','Institutional purchase':'Kurumsal'};
+ const k=Object.entries(AS?.kaynak||{}),kt=k.reduce((x,y)=>x+y[1],0);hbars($('cSrc'),k.map(([n,c])=>[TR[n]||n,c,'var(--series-1)']),kt);if(!k.length)$('cSrc').innerHTML='<p class="tile"><i>Veri bekleniyor</i></p>';
+ const u=Object.entries(AS?.ulke||{});$('cTer').innerHTML=u.length?u.map(([n,c])=>'<span>'+esc(n)+' · '+fmt(c)+'</span>').join(''):'<span>Veri bekleniyor</span>';table()}
+function table(){if(!window.__st)return;const[ds,st]=window.__st,g=AS?.gun||{};
+ $('tbl').innerHTML='<table><tr><th>Gün</th><th>Oyun</th><th>Açan</th><th>Yeni</th><th>Taş</th><th>Yol</th><th>Halka</th><th>Reklam</th><th>İndirme</th></tr>'+ds.map((d,i)=>{const o=st[i]||{};return'<tr><td>'+lbl(d)+'</td><td>'+fmt(o.g)+'</td><td>'+fmt(o.ac)+'</td><td>'+fmt(o.yeni)+'</td><td>'+fmt(o.tas)+'</td><td>'+fmt(o.yol)+'</td><td>'+fmt(o.halka)+'</td><td>'+fmt(o.ad)+'</td><td>'+fmt((g[d]||{}).ilk)+'</td></tr>'}).reverse().join('')+'</table>'}
+$('rng').addEventListener('click',e=>{const n=+e.target.dataset.n;if(!n||n===N)return;N=n;for(const b of $('rng').children)b.setAttribute('aria-pressed',+b.dataset.n===N);load();drawAS()});
+addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+loadAS().then(load);setInterval(()=>{delete cache[ymd(new Date())];load()},120000);
+</script>
+</body>
+</html>
